@@ -1,4 +1,4 @@
-# SEC-02 — Uitvoeringsinstructie VM-admin (game01, root)
+﻿# SEC-02 — Uitvoeringsinstructie VM-admin (game01, root)
 
 > Instructie gegenereerd 2026-12-10 · blokken gecontroleerd door de audit-agent.
 > Enige wijziging: de Minecraft-portregel in `/opt/pixelpeak/compose.yml`.
@@ -90,3 +90,9 @@ ip6tables -L DOCKER-USER -n -v
 - Volledige stap-8-uitvoer terug naar Jason, daarna verwerking in `sec02-minecraft-binding-ipv6-plan.md` en `pixelpeak-audit-report.md` door de audit-agent.
 - Validatietesten V1–V7 (uit §5 van het plan) worden door de audit-agent read-only uitgevoerd.
 - Reboot is een aparte, later af te stemmen test (V6) — nu niet.
+
+> **Statusupdate - 11 december 2026:** Dit document beschrijft de
+> oorspronkelijke audit of migratieplanning. De Docker-netwerksegmentatie
+> en specifieke Minecraft-poortbindings zijn inmiddels uitgevoerd.
+> Zie het procesdossier en de actuele installatiehandleiding.
+> De volledige functionele acceptatietesten staan afzonderlijk geregistreerd.

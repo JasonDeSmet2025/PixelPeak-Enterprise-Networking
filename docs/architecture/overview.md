@@ -111,19 +111,24 @@ toegang heeft tot de betreffende dienst.
 - Applicatiecontainers tegenover de database.
 - Minecraft-server tegenover de wereldkaartviewer.
 
+## Geimplementeerde beveiligingsmaatregelen
+
+- Media01 gebruikt afzonderlijke Docker-netwerken voor applicaties,
+  identiteit en database.
+- PostgreSQL gebruikt een intern netwerk zonder gepubliceerde hostpoort.
+- Minecraft gebruikt specifieke LAN- en Tailscale-poortbindings.
+- SSH-beheer verloopt uitsluitend via Tailscale en publieke sleutels.
+- Rootlogin en wachtwoordauthenticatie via SSH zijn uitgeschakeld.
+- MinedMap wordt uitsluitend handmatig gestart.
+
 ## Bekende aandachtspunten
 
-- De gewenste Docker-netwerksegmentatie op media01 is nog niet
-  bevestigd als geïmplementeerd.
-- De verzamelde Minecraft Compose-configuratie bevat een wildcard
-  poortbinding voor TCP 25565.
-- Niet alle HTTPS-routes zijn bevestigd.
-- De effectieve toegangsrechten moeten worden gecontroleerd met
-  de acceptatietesten.
+- Niet alle HTTPS-routes en certificaatvertrouwensketens zijn gevalideerd.
+- De effectieve toegangsrechten moeten verder worden gecontroleerd
+  met positieve en negatieve acceptatietesten.
+- Campusgebonden tests vereisen toegang tot het campusnetwerk.
+- Backup en herstel van persistente applicatiedata zijn nog niet gevalideerd.
 
-Deze aandachtspunten worden niet als opgeloste beveiligingsproblemen
-beschouwd zolang de wijzigingen en bijbehorende testen niet zijn
-geverifieerd.
 
 ## Gerelateerde documentatie
 

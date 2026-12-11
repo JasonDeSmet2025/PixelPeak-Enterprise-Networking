@@ -61,7 +61,7 @@ Diensten:
 - Adminapp
 - Enrollmentpagina
 
-Gebruik de Compose-configuratie uit media01/compose.yml.
+Plaats media01/compose.yml en media01/compose.override.yml samen in /opt/pixelpeak. Het override-bestand configureert de afzonderlijke applicatie-, identity- en databasenetwerken.
 
 Vervang alle gesaniteerde secretwaarden door lokaal
 gegenereerde secrets voordat de diensten worden gestart.
@@ -130,12 +130,10 @@ Zie docs/testing/acceptance-tests.md.
 
 ## 8. Bekende beperkingen
 
-- Docker-netwerksegmentatie op media01 is nog niet gerealiseerd
-  in de verzamelde Compose-configuratie.
-- Minecraft gebruikt momenteel een wildcard-poortbinding.
-- Niet alle HTTPS-routes zijn bevestigd.
+- Niet alle HTTPS-routes en certificaatvertrouwensketens zijn gevalideerd.
 - Functionele acceptatietesten moeten nog worden afgerond.
-
+- Een volledige backup- en herstelprocedure is nog niet gevalideerd.
+- Campusgebonden tests vereisen toegang tot het campusnetwerk.
 ## 9. Reproduceerbaarheid
 
 Deze handleiding beschrijft de bestaande infrastructuur
@@ -144,3 +142,47 @@ en de belangrijkste installatie- en configuratiestappen.
 Een volledige herinstallatie vanuit de repository is nog
 niet getest. Secrets, certificaten en runtimegegevens
 worden bewust niet gepubliceerd.
+
+## 10. SSH-hardening op alle drie de VM's
+
+Gebruik de bestanden uit scripts/ssh-hardening.
+
+Controleer eerst Tailscale-toegang en publieke-sleutelauthenticatie.
+Behoud toegang tot de Proxmox-console voor herstel.
+
+Installeer als root vanuit de map met de beveiligingsbestanden:
+
+    install -m 644 00-pixelpeak-hardening.conf /etc/ssh/sshd_config.d/
+    install -m 755 pixelpeak-ssh-firewall.sh /usr/local/sbin/
+    install -m 644 pixelpeak-ssh-firewall.service /etc/systemd/system/
+    sshd -t
+    systemctl daemon-reload
+    systemctl enable --now pixelpeak-ssh-firewall.service
+    systemctl reload ssh
+
+Controleer daarna met een nieuwe SSH-verbinding via Tailscale.
+
+## 11. Docker-netwerksegmentatie op media01
+
+- pixelpeak-app: Jellyfin, Adminapp en Invite.
+- pixelpeak-identity: Authentik server en worker.
+- pixelpeak-db: PostgreSQL en beide Authentik-componenten.
+- Het databasenetwerk is intern.
+- PostgreSQL heeft geen gepubliceerde hostpoort.
+
+## 12. Minecraft en handmatige wereldkaart
+
+Minecraft publiceert TCP 25565 uitsluitend op:
+
+- 10.20.27.143
+- 100.96.19.7
+
+Start de normale diensten met docker compose up -d.
+
+Genereer de wereldkaart uitsluitend wanneer nodig:
+
+    cd /opt/pixelpeak
+    docker compose run --rm --no-deps minedmap
+
+De renderer gebruikt het profiel render, heeft geen watch-modus
+en wordt niet automatisch herstart.

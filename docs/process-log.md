@@ -49,14 +49,14 @@ Jellyfin en de wereldkaartbackend te beperken.
 De audit stelde vast dat media01 nog een gedeeld standaardnetwerk
 gebruikt. Een afzonderlijk migratieplan werd opgesteld.
 
-Status: nog niet uitgevoerd volgens de verzamelde configuratie.
+Status: uitgevoerd en technisch gecontroleerd op 11 december 2026.
 
 ### Minecraft-poortbinding
 
 De audit stelde een wildcard-binding voor TCP 25565 vast.
 Een migratieplan voor specifieke IPv4-bindings werd opgesteld.
 
-Status: nog niet uitgevoerd volgens de verzamelde configuratie.
+Status: uitgevoerd en technisch gecontroleerd op 11 december 2026.
 
 ### DNS-controle
 
@@ -108,11 +108,29 @@ bijgehouden, met afzonderlijke commits per infrastructuurlaag.
 
 ## 7. Openstaande werkzaamheden
 
-- Docker-netwerksegmentatie.
-- Specifieke Minecraft-poortbinding.
 - Volledige TLS-verificatie.
 - Functionele acceptatietesten.
 - Screenshots en bewijsdossier.
 - Definitieve repositorycontrole.
 
 Er worden geen niet-uitgevoerde testen als geslaagd vermeld.
+
+## 8. Definitieve implementatieronde - 11 december 2026
+
+| Onderdeel | Uitgevoerde wijziging | Controle |
+|---|---|---|
+| Docker | Drie afzonderlijke netwerken op media01 | Authentik bereikt database, Adminapp niet |
+| Minecraft | Specifieke LAN- en Tailscale-bindings | TCP 25565 via Tailscale bereikbaar |
+| RCON | Uitgeschakeld | TCP 25575 niet bereikbaar |
+| MinedMap | Handmatige rendering via Compose-profiel | Renderer gestopt, mapviewer actief |
+| SSH | Key-only, geen rootlogin of wachtwoordlogin | Nieuwe SSH-sessies succesvol op alle VM's |
+| Firewall | SSH uitsluitend via Tailscale | IPv4- en IPv6-regels toegepast |
+| Backendbeveiliging | Directe toegang beperkt | Negatieve verbindingstesten uitgevoerd |
+| Onderhoud | 31 oude backup- en tijdelijke bestanden verwijderd | Alle Compose-configuraties geldig |
+| Git | Nieuwe configuraties lokaal gesynchroniseerd | Bestanden gecontroleerd |
+
+De bovenstaande controles zijn technische deelcontroles.
+Ze vervangen de volledige functionele acceptatietesten niet.
+
+Historische auditrapporten en migratieplannen zijn behouden
+om de oorspronkelijke problemen en oplossingen te documenteren.

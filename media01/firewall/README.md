@@ -57,7 +57,7 @@ De negen actieve regels komen overeen met het script.
 - IPv6 DOCKER-USER bevat geen specifieke regels.
 - Geen IPv6 Docker-portforwarding aangetroffen.
 - De INPUT-policy staat op ACCEPT.
-- Docker-netwerksegmentatie moet nog worden afgewerkt.
+- Docker-netwerksegmentatie is gerealiseerd via compose.override.yml.
 - Werking na een herstart is nog niet getest.
 - Volledige negatieve toegangstesten staan nog open.
 

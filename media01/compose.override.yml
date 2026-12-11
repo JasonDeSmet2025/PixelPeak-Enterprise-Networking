@@ -1,0 +1,40 @@
+services:
+  postgresql:
+    networks:
+      - pixelpeak-db
+
+  server:
+    networks:
+      - pixelpeak-identity
+      - pixelpeak-db
+
+  worker:
+    networks:
+      - pixelpeak-identity
+      - pixelpeak-db
+
+  adminapp:
+    networks:
+      - pixelpeak-app
+
+  invite:
+    networks:
+      - pixelpeak-app
+
+  jellyfin:
+    networks:
+      - pixelpeak-app
+
+networks:
+  pixelpeak-app:
+    name: pixelpeak-app
+    driver: bridge
+
+  pixelpeak-identity:
+    name: pixelpeak-identity
+    driver: bridge
+
+  pixelpeak-db:
+    name: pixelpeak-db
+    driver: bridge
+    internal: true

@@ -58,7 +58,7 @@ en controleert of nieuwe regels al aanwezig zijn.
 
 ## Openstaande beveiligingspunten
 
-- Minecraft gebruikt nog een wildcard-poortbinding.
+- Minecraft gebruikt specifieke LAN- en Tailscale-poortbindings.
 - IPv6 DOCKER-USER bestaat niet.
 - IPv6 INPUT en FORWARD staan op ACCEPT.
 - Volledige IPv6-afscherming is niet bewezen.

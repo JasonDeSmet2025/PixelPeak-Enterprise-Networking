@@ -1,4 +1,4 @@
-# SEC-02 — Wijzigingsplan Minecraft-poortbindingen & IPv6-beveiliging game01
+﻿# SEC-02 — Wijzigingsplan Minecraft-poortbindingen & IPv6-beveiliging game01
 
 **Datum:** 2026-12-10 · **Status:** ONLY proposal — niets gewijzigd
 **Scope:** game01 · Read-only analyse · Er is géén toestemming voor implementatie
@@ -175,3 +175,9 @@ Indien na een VM-herstart de minecraft-container in fout staat omdat tailscale0 
 ---
 
 *Uitgevoerde acties voor dit plan waren uitsluitend read-only (SSH-inspectie, audit-script, één uitgaande TCP-test vanaf deze werkplek). Er werd niets op de VM gewijzigd; er werd niets gecommit of gepusht; geen `.env`/geheimen gelezen.*
+
+> **Statusupdate - 11 december 2026:** Dit document beschrijft de
+> oorspronkelijke audit of migratieplanning. De Docker-netwerksegmentatie
+> en specifieke Minecraft-poortbindings zijn inmiddels uitgevoerd.
+> Zie het procesdossier en de actuele installatiehandleiding.
+> De volledige functionele acceptatietesten staan afzonderlijk geregistreerd.

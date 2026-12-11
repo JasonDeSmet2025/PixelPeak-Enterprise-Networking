@@ -14,7 +14,7 @@ Dit project bouwt een gesegmenteerde labomgeving voor PixelPeak Studios. De omge
 | media01 | 10.20.27.142 | 100.101.10.36 | Authentik, Jellyfin, adminapp en uitnodigingspagina |
 | game01 | 10.20.27.143 | 100.96.19.7 | Minecraft en wereldkaart |
 
-De VM's bevinden zich in het labnetwerk `10.20.27.0/24`.
+Het gereserveerde adresblok is `10.20.27.0/24`. De VM-interfaces gebruiken het campusnetwerk `10.20.0.0/16` via vmbr0.
 
 ## 3. Architectuuroverzicht
 
@@ -57,3 +57,17 @@ Gebruik `.env.example` uitsluitend als voorbeeld en bewaar echte configuratiewaa
 ## 7. Officiële opdracht
 
 De repository volgt de vereisten uit de officiële [Enterprise Networking-integratieopdracht – Hoofdstuk 11](https://github.com/MathieuLeroy2/EnterpriseNetworking-Student/blob/main/Ch11/opdracht/student/ch11-enterprise-integratieopdracht-student.md).
+
+## 8. Geimplementeerde beveiliging
+
+- Afzonderlijke Docker-netwerken voor applicaties, identiteit en database.
+- PostgreSQL gebruikt een intern Docker-netwerk zonder gepubliceerde hostpoort.
+- SSH-beheer uitsluitend via Tailscale met publieke sleutels.
+- Rootlogin en wachtwoordauthenticatie via SSH zijn uitgeschakeld.
+- Permanente IPv4- en IPv6-firewallregels voor SSH.
+- Minecraft gebruikt specifieke LAN- en Tailscale-poortbindings.
+- MinedMap wordt uitsluitend handmatig gestart.
+- Authentik verzorgt groepsautorisatie en TOTP voor de adminapp.
+
+De functionele eindvalidatie wordt afzonderlijk bijgehouden in
+docs/testing/acceptance-tests.md.

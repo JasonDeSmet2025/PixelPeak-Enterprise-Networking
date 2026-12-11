@@ -46,7 +46,7 @@ Deze observaties vervangen geen volledige acceptatietesten.
 ## Openstaande beperkingen
 
 - Media01 gebruikt nog een gedeeld Docker-netwerk.
-- Minecraft heeft een wildcard-poortbinding.
+- Minecraft gebruikt specifieke LAN- en Tailscale-poortbindings.
 - Niet alle negatieve toegangstesten zijn uitgevoerd.
 - Afzonderlijke Tailscale-identiteiten moeten worden getest.
 - De volledige firewallconfiguratie moet nog worden verzameld.

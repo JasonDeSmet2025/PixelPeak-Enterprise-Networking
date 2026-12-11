@@ -1,4 +1,4 @@
-# SEC-01 — Verificatiechecklist voor de VM-admin (media01, root)
+﻿# SEC-01 — Verificatiechecklist voor de VM-admin (media01, root)
 
 Doel: rechtstreeks bevestigen wat de student read-only alleen kon afleiden uit
 `pixelpeak-audit`. **Uitsluitend lezen. Wijzigen en `docker compose up/down/restart` zijn verboden.**
@@ -69,3 +69,9 @@ Toelichting 1.2: de awk-filter toont top-level sleutels, service-/netwerknamen, 
 
 ## 4. Impact op het plan
 Worden rij 1/3/7/13 bevestigd zoals afgeleid, dan blijft §3–§5 van `sec01-netwerk-migratieplan.md` onveranderd uitvoerbaar. Afwijkingen in service namen, extra netwerken of expliciete aliassen vergen slechts een herbewerking van de netwerken-blokken in §3.
+
+> **Statusupdate - 11 december 2026:** Dit document beschrijft de
+> oorspronkelijke audit of migratieplanning. De Docker-netwerksegmentatie
+> en specifieke Minecraft-poortbindings zijn inmiddels uitgevoerd.
+> Zie het procesdossier en de actuele installatiehandleiding.
+> De volledige functionele acceptatietesten staan afzonderlijk geregistreerd.

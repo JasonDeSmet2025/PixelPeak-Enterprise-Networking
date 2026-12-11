@@ -1,0 +1,12 @@
+[Unit]
+Description=PixelPeak SSH access restriction
+After=tailscaled.service
+Before=ssh.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/pixelpeak-ssh-firewall.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

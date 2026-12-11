@@ -72,8 +72,8 @@ Een niet-uitgevoerde test wordt niet als PASS beschouwd.
 
 ## Bekende aandachtspunten
 
-- Docker-netwerksegmentatie op media01 ontbreekt.
-- Minecraft gebruikt nog een wildcard-poortbinding.
+- Docker-netwerksegmentatie op media01 is gerealiseerd en technisch gecontroleerd.
+- Minecraft gebruikt specifieke LAN- en Tailscale-poortbindings.
 - IPv6-afscherming is niet volledig bewezen.
 - Proxmox-firewall is uitgeschakeld.
 - HTTPS-dekking en certificaatvertrouwen zijn niet volledig gevalideerd.

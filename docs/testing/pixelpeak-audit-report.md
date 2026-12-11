@@ -1,4 +1,4 @@
-# PixelPeak — Geconsolideerd read-only auditrapport
+﻿# PixelPeak — Geconsolideerd read-only auditrapport
 
 **Datum:** 2026-12-10 · **Uitvoerder:** centrale beheer- en auditagent (Copilot)
 **Methodiek:** SSH (bestaande config), `sudo /usr/local/sbin/pixelpeak-audit` op media01/game01 (expliciet toegestaan), Docker CLI met student-toegang op edge01, plus read-only connectiviteitstests.
@@ -143,3 +143,9 @@ Overige bevindingen (SEC-03 t/m SEC-08): uitsluitend geauditeerd; geen ontwerp- 
 
 ---
 *Geheimen (`.env`, `.env.backup`, certs) werden niet gelezen. Deze audit wijzigde niets aan de infrastructuur.*
+
+> **Statusupdate - 11 december 2026:** Dit document beschrijft de
+> oorspronkelijke audit of migratieplanning. De Docker-netwerksegmentatie
+> en specifieke Minecraft-poortbindings zijn inmiddels uitgevoerd.
+> Zie het procesdossier en de actuele installatiehandleiding.
+> De volledige functionele acceptatietesten staan afzonderlijk geregistreerd.

@@ -34,7 +34,7 @@ en runtimebestanden worden niet gepubliceerd.
 
 ## Openstaande controles
 
-De huidige Docker-poortbinding is een wildcard-binding.
+Minecraft publiceert TCP 25565 uitsluitend op 10.20.27.143 en 100.96.19.7.
 Expliciete IPv4-bindings en IPv6-afscherming
 moeten nog worden afgewerkt.
 

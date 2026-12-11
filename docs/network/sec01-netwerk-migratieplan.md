@@ -1,4 +1,4 @@
-# SEC-01 — Wijzigingsplan Docker-netwerkarchitectuur media01
+﻿# SEC-01 — Wijzigingsplan Docker-netwerkarchitectuur media01
 
 **Datum:** 2026-12-10 · **Status:** ONLY proposal — nothing has been changed
 **Scope:** media01 · Based on assignment §5.3 · Method: read-only inspection
@@ -209,3 +209,9 @@ De root-compose `/opt/pixelpeak/compose.yml` (600 root) is niet leesbaar voor st
 
 ### 7.7 NIET afleidbaar — admin-verificatie
 Volumes/bronpaden, restart policies, env-key-namen, expliciete netwerkaliassen, `depends_on`-guards, healthcheck-commando's, inhoud `services:`/`networks:`-blokken.
+
+> **Statusupdate - 11 december 2026:** Dit document beschrijft de
+> oorspronkelijke audit of migratieplanning. De Docker-netwerksegmentatie
+> en specifieke Minecraft-poortbindings zijn inmiddels uitgevoerd.
+> Zie het procesdossier en de actuele installatiehandleiding.
+> De volledige functionele acceptatietesten staan afzonderlijk geregistreerd.

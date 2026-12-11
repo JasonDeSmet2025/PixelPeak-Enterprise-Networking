@@ -16,8 +16,8 @@ De beoordelingen zijn kwalitatieve inschattingen.
 | R-05 | Authentik-uitval | Middel | Hoog | Middel |
 | R-06 | Verlies van persistente data | Middel | Hoog | Hoog |
 | R-07 | Resource-uitputting | Middel | Middel | Middel |
-| R-08 | Onvoldoende Docker-segmentatie | Middel | Hoog | Hoog |
-| R-09 | Minecraft wildcard-poortbinding | Middel | Hoog | Middel |
+| R-08 | Onvoldoende Docker-segmentatie | Laag | Hoog | Laag |
+| R-09 | Ongewenste Minecraft-netwerktoegang | Laag | Hoog | Middel |
 | R-10 | Onvoldoende TLS-vertrouwen | Middel | Hoog | Middel |
 | R-11 | Onjuiste groepsautorisatie | Middel | Hoog | Middel |
 | R-12 | Onvolledige offboarding | Middel | Hoog | Middel |
@@ -34,8 +34,8 @@ De beoordelingen zijn kwalitatieve inschattingen.
 | R-05 | Centrale authenticatie | Fail-closed gedrag testen |
 | R-06 | Persistente Docker-opslag | Backup- en herstelprocedure valideren |
 | R-07 | VM-budget en containerlimieten | Resourcegebruik monitoren |
-| R-08 | Databasepoort niet gepubliceerd | Docker-netwerken segmenteren |
-| R-09 | Tailscale-beleid en whitelist | Specifieke IPv4-bindings toepassen |
+| R-08 | Afzonderlijk intern databasenetwerk | Isolatie periodiek controleren |
+| R-09 | Specifieke IPv4-bindings, firewall en whitelist | Positieve en negatieve toegangstesten |
 | R-10 | Lokale certificaten | Vertrouwensketen en HTTPS controleren |
 | R-11 | Authentik-groepsbindings | Positieve en negatieve toegangstesten |
 | R-12 | Handmatige offboardingprocedure | Intrekking van alle rechten testen |
@@ -45,23 +45,33 @@ De beoordelingen zijn kwalitatieve inschattingen.
 
 ### R-08 - Docker-netwerksegmentatie
 
-Media01 gebruikt volgens de verzamelde configuratie
-een gedeeld standaardnetwerk.
+Op 11 december 2026 opgelost.
 
-De gewenste scheiding tussen applicaties, identiteit
-en database is nog niet gerealiseerd.
+Media01 gebruikt drie afzonderlijke Docker-netwerken:
+pixelpeak-app, pixelpeak-identity en pixelpeak-db.
 
-Zie docs/network/sec01-netwerk-migratieplan.md.
+Het databasenetwerk is intern. PostgreSQL heeft geen
+gepubliceerde hostpoort.
+
+Verbinding vanuit Authentik naar PostgreSQL werd bevestigd.
+Directe databaseverbinding vanuit Adminapp werd geblokkeerd.
+
+De Docker-socket van de Authentik-worker blijft een aandachtspunt.
 
 ### R-09 - Minecraft-poortbinding
 
-Minecraft gebruikt volgens de verzamelde Compose-configuratie
-een wildcard-binding voor TCP 25565.
+Op 11 december 2026 is de wildcard-binding verwijderd.
 
-De voorgestelde specifieke LAN- en Tailscale-bindings
-zijn nog niet bevestigd als uitgevoerd.
+Minecraft luistert uitsluitend op 10.20.27.143:25565
+en 100.96.19.7:25565.
 
-Zie docs/network/sec02-minecraft-binding-ipv6-plan.md.
+De bestaande firewallregels zijn behouden.
+TCP-toegang via Tailscale werd bevestigd.
+RCON is uitgeschakeld.
+
+Campusgebonden tests en toegangstesten met afzonderlijke
+gebruikersidentiteiten moeten nog worden afgerond.
+
 
 ### R-10 - TLS
 
