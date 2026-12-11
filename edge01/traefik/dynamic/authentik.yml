@@ -2,7 +2,7 @@ http:
   middlewares:
     authentik-forward-auth:
       forwardAuth:
-        address: "http://map.pixelpeak.test/outpost.goauthentik.io/auth/traefik"
+        address: "http://100.101.10.36:9000/outpost.goauthentik.io/auth/traefik"
         trustForwardHeader: true
         authResponseHeaders:
           - "X-authentik-username"
