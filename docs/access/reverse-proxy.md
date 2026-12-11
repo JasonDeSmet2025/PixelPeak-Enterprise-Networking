@@ -35,6 +35,10 @@ Registratie zelf vereist een geldige uitnodiging.
 Adminapp gebruikt de Authentik-outpost op media01
 via het Tailscale-adres 100.101.10.36:9000.
 
+De repositoryconfiguratie gebruikt hiervoor rechtstreeks:
+`http://100.101.10.36:9000/outpost.goauthentik.io/auth/traefik`.
+Dit voorkomt een teruglus via de publieke map-hostnaam.
+
 De wereldkaart gebruikt de Authentik Forward Auth-middleware
 en een afzonderlijke outpost-route.
 
@@ -54,17 +58,17 @@ De TLS-configuratie verwijst naar lokale certificaatbestanden.
 HTTP-naar-HTTPS-redirects zijn geconfigureerd voor
 Auth en Join.
 
-De verzamelde Jellyfin-router gebruikt de HTTP-entrypoint.
-Volledige HTTPS-dekking is daarom niet bevestigd.
-
-De browservertrouwensketen van de lokale CA moet nog
-functioneel worden gecontroleerd.
+De actuele acceptatietesten bevestigen de vijf HTTPS-routes via LAN en
+Tailscale. De lokale CA is publiek beschikbaar als certificaat; private
+certificaatsleutels blijven buiten Git. HTTPS-tests gebruikten
+`--ssl-no-revoke`, waardoor revocatiecontrole niet is uitgevoerd.
 
 ## Verificatie
 
-De actieve Traefik-configuratiebestanden zijn verzameld.
-Volledige routing-, TLS-, header-spoofing- en fail-closed
-acceptatietesten staan nog open.
+De actieve Traefik-configuratiebestanden zijn verzameld. PRX-01, PRX-02,
+PRX-03, IAM-02, MAP-03, WEB-02 en FAIL-01 zijn PASS volgens de actuele
+[acceptatiematrix](../testing/acceptance-tests.md). Overige onvolledige
+scenario's blijven daar BLOCKED.
 
 Relevante testen: PRX-01, PRX-02, PRX-03, IAM-02,
 MAP-03, WEB-02 en FAIL-01.

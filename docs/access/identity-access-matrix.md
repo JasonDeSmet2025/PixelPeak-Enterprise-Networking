@@ -81,7 +81,11 @@ De groep pp-media-users werd toegevoegd als ingeschakelde binding,
 met volgorde 0 en failure result Don't Pass.
 
 De configuratiewijziging is gecontroleerd in de Authentik-interface.
-De functionele werking moet nog worden getest.
+De actuele Group Mapping voor Jellyfin deelt `PixelPeak Movies` met de groep
+`pp-media-users`, zonder adminrechten. De mapping wordt bij iedere login
+declaratief toegepast. De actuele bewijsbestanden staan in
+[JEL-01-05-group-mapping.png](../testing/evidence/jellyfin/JEL-01-05-group-mapping.png)
+en [JEL-01-04-test-media-playback.png](../testing/evidence/jellyfin/JEL-01-04-test-media-playback.png).
 
 ## Verificatiestatus
 
@@ -90,7 +94,10 @@ De functionele werking moet nog worden getest.
 - Applicatiebindings gecontroleerd.
 - TOTP-configuratie gecontroleerd.
 - Enrollment-configuratie gecontroleerd.
-- Functionele positieve en negatieve toegangstesten staan nog open.
+- JEL-01, JEL-02, IAM-01, IAM-02, IAM-03 en IAM-04 zijn PASS volgens de actuele
+  [acceptatiematrix](../testing/acceptance-tests.md).
+- IAM-05 blijft BLOCKED voor het nog ontbrekende Minecraft/VPN-deel.
+- IAM-06 blijft BLOCKED omdat approval en offboarding niet volledig bewezen zijn.
 
 Relevante acceptatietesten:
 IAM-01 tot IAM-06, JEL-01, JEL-02, MAP-01, MAP-02,

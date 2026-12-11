@@ -31,13 +31,13 @@ De beoordelingen zijn kwalitatieve inschattingen.
 | R-02 | Gitignore en gesaniteerde configuraties | Secretcontrole voor iedere push |
 | R-03 | Gerichte Tailscale-grants | Testen met afzonderlijke identiteiten |
 | R-04 | Forward Auth en backendbeperking | Header-spoofingtest |
-| R-05 | Centrale authenticatie | Fail-closed gedrag testen |
+| R-05 | Centrale authenticatie en fail-closed proxybeleid | Herstelprocedure periodiek herhalen |
 | R-06 | Persistente Docker-opslag | Backup- en herstelprocedure valideren |
 | R-07 | VM-budget en containerlimieten | Resourcegebruik monitoren |
 | R-08 | Afzonderlijk intern databasenetwerk | Isolatie periodiek controleren |
 | R-09 | Specifieke IPv4-bindings, firewall en whitelist | Positieve en negatieve toegangstesten |
-| R-10 | Lokale certificaten | Vertrouwensketen en HTTPS controleren |
-| R-11 | Authentik-groepsbindings | Positieve en negatieve toegangstesten |
+| R-10 | Lokale certificaten en expliciete CA-vertrouwensketen | Revocatiecontrole en trust op clients beoordelen |
+| R-11 | Authentik-groepsbindings en Jellyfin Group Mapping | IAM-05 resterend deel en wijzigingen opnieuw testen |
 | R-12 | Handmatige offboardingprocedure | Intrekking van alle rechten testen |
 | R-13 | TOTP-validatie | Tokenvaliditeit en sessiebeleid beoordelen |
 
@@ -78,13 +78,15 @@ gebruikersidentiteiten moeten nog worden afgerond.
 Tijdens de controle werd een browserwaarschuwing
 over de beveiliging van de Authentik-verbinding waargenomen.
 
-De exacte oorzaak en certificaatvertrouwensketen
-moeten nog verder worden onderzocht.
+De actieve routes gebruiken de lokale PixelPeak-CA. Het publieke CA-certificaat
+staat in de repository; private sleutels niet. De acceptatietesten gebruikten
+`--ssl-no-revoke`, waardoor revocatiecontrole nog niet is bewezen.
 
 ### R-11 - Jellyfin-autorisatie
 
-De ontbrekende groepsbinding werd op 11 december gecorrigeerd.
-Functionele validatie staat nog open.
+De ontbrekende groepsbinding werd op 11 december gecorrigeerd. JEL-01 en JEL-02
+zijn functioneel gevalideerd. IAM-05 blijft BLOCKED voor het ontbrekende
+Minecraft/VPN-deel; IAM-06 blijft BLOCKED voor approval/offboarding.
 
 Zie docs/operations/incident-report.md.
 

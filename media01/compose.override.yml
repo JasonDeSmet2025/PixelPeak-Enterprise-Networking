@@ -24,6 +24,12 @@ services:
   jellyfin:
     mem_limit: 1024m
     cpus: 1.0
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        update-ca-certificates
+        exec /jellyfin/jellyfin
     volumes:
       - ./jellyfin/media:/media:ro
     networks:
