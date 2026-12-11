@@ -102,12 +102,15 @@ en verdere technische verificatie.
 
 ## 6. Reflectie
 
-Bij een volgende implementatie zouden we eerder beginnen met
+Bij een volgende implementatie zouden ik eerder beginnen met
 negatieve toegangstesten, Docker-netwerksegmentatie en
 het systematisch verzamelen van testbewijs.
 
 Configuratiewijzigingen zouden vanaf het begin in Git worden
 bijgehouden, met afzonderlijke commits per infrastructuurlaag.
+
+Was op tijd begonnen maar dan lange tijd laten liggen. dus volgende keer vroeg aan beginnen 
+maar blijven er aan werken.
 
 ## 7. Openstaande werkzaamheden
 
