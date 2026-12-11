@@ -7,14 +7,38 @@ http:
       priority: 100
       service: authentik-outpost
 
+    map-outpost-secure:
+      rule: "Host(`map.pixelpeak.test`) && PathPrefix(`/outpost.goauthentik.io/`)"
+      entryPoints:
+        - websecure
+      priority: 100
+      service: authentik-outpost
+      tls: {}
+
     map:
       rule: "Host(`map.pixelpeak.test`)"
       entryPoints:
         - web
       priority: 10
       middlewares:
+        - map-redirect-to-https
+      service: minedmap
+
+    map-secure:
+      rule: "Host(`map.pixelpeak.test`)"
+      entryPoints:
+        - websecure
+      priority: 10
+      middlewares:
         - authentik-forward-auth
       service: minedmap
+      tls: {}
+
+  middlewares:
+    map-redirect-to-https:
+      redirectScheme:
+        scheme: https
+        permanent: true
 
   services:
     authentik-outpost:

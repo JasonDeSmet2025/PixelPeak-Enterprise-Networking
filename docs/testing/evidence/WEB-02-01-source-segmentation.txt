@@ -1,0 +1,7 @@
+Test-ID: WEB-02
+Datum: 2026-12-11
+Actie: HTTP-connectiviteit naar media01/game01-backends getest vanaf edge01, media01 en game01.
+Verwacht: edge01 bereikt de webbackends; niet-edge VM's bereiken de afgeschermde backends niet.
+Werkelijk: edge01 bereikte admin, invite, Jellyfin en map. media01 bereikte game-map niet. game01 bereikte media-invite en media-admin niet.
+Status: PASS voor de geteste VM-bronnen.
+Privacy: geen IP-adressen of credentials opgenomen.

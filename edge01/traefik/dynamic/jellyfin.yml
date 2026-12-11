@@ -5,7 +5,23 @@ http:
       entryPoints:
         - web
       priority: 20
+      middlewares:
+        - jellyfin-redirect-to-https
       service: jellyfin-server
+
+    jellyfin-secure:
+      rule: "Host(`jellyfin.pixelpeak.test`)"
+      entryPoints:
+        - websecure
+      priority: 20
+      service: jellyfin-server
+      tls: {}
+
+  middlewares:
+    jellyfin-redirect-to-https:
+      redirectScheme:
+        scheme: https
+        permanent: true
 
   services:
     jellyfin-server:

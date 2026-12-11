@@ -1,0 +1,7 @@
+Test-ID: MGT-01
+Datum: 2026-12-11
+Client: Windows-testclient via configured SSH aliases
+Actie: BatchMode SSH naar edge01, media01 en game01; alleen hostname en loginnaam opgevraagd.
+Resultaat: SSH-sessie slaagde naar alle drie VM's als `student`.
+Status: BLOCKED voor de volledige MGT-01-roltest; deze observatie bewijst SSH-bereikbaarheid, maar niet zelfstandig de IT-roltoewijzing.
+Privacy: geen sleutels, adressen of wachtwoorden opgenomen.

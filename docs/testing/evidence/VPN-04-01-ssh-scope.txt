@@ -1,0 +1,7 @@
+Test-ID: VPN-04
+Datum: 2026-12-11
+Client: Windows-testclient
+Actie: TCP/22 getest naar de drie LAN-adressen en drie Tailscale-adressen.
+Resultaat: LAN SSH naar edge01/media01/game01=FALSE; Tailscale SSH-poort naar alle drie=TRUE. De SSH-firewall beperkt de geteste externe route tot Tailscale.
+Status: De netwerklaag is PASS; playtester-account/key-weigering en volledige VPN-04-roltest blijven BLOCKED.
+Privacy: geen IP-adressen, sleutels of credentials opgenomen.

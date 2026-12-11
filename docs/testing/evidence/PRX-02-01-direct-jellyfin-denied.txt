@@ -1,0 +1,6 @@
+Test-ID: PRX-02
+Datum: 2026-12-11
+Client: Windows-testclient via Tailscale
+Actie: directe TCP-test naar media01:8096; daarna routecontrole via jellyfin.pixelpeak.test.
+Resultaat: directe TCP/8096=FALSE; de Traefik-route gaf HTTPS 302.
+Status: PASS.

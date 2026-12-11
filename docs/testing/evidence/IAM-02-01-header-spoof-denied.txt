@@ -1,0 +1,7 @@
+Test-ID: IAM-02
+Datum: 2026-12-11
+Client: Windows-testclient via Tailscale, zonder Authentik-sessie
+Actie: status-only HTTPS-requests naar admin, map en jellyfin met zelf aangeleverde X-authentik-username en X-authentik-groups headers.
+Resultaat: alle drie routes gaven HTTP 302 naar authenticatie; de aangeleverde headers omzeilden forward auth niet.
+Status: PASS.
+Privacy: geen redirect-URL, cookie of token opgeslagen.

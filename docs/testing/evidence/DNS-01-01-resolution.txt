@@ -1,0 +1,7 @@
+Test-ID: DNS-01
+Datum: 2026-12-11
+Client: Windows-testclient via Tailscale
+Actie: Resolve-DnsName -Type A voor de zes PixelPeak-hostnames.
+Resultaat: auth, admin, join, map, jellyfin en mc resolveerden allemaal succesvol.
+Status: PASS voor de geteste Tailscale-client.
+Privacy: exacte adressen zijn niet opgenomen.

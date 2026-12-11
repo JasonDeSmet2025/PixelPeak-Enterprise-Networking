@@ -1,0 +1,8 @@
+Test-ID: PRX-01
+Datum: 2026-12-11
+Client: Windows-testclient via Tailscale
+Actie: status-only curl-controle zonder redirect-volgen of response body.
+HTTP: auth=301, admin=301, join=301, map=301, jellyfin=301.
+HTTPS: auth=302, admin=302, join=200, map=302, jellyfin=302.
+Status: PASS voor routebereikbaarheid en HTTP->HTTPS-redirect.
+Privacy: geen cookies, tokens of redirect-URL's opgeslagen.

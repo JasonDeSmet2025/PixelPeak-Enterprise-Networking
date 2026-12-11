@@ -1,0 +1,8 @@
+Test-ID: JEL-01
+Datum: 2026-12-11
+Context: Jellyfin Dashboard > Users > test-media > Access; de actieve sessie-identiteit was tijdens deze eerdere poging niet betrouwbaar vastgelegd.
+Actie: library PixelPeak Movies aanvinken en Save uitvoeren.
+Resultaat: de browserstatus registreerde POST naar Jellyfin user policy met HTTP 401. De checkbox bleef lokaal zichtbaar, maar werd na uitloggen/reload niet persistent opgeslagen.
+Conclusie: de eerdere Save-poging was unauthorized, maar de oorzaak mag niet aan test-media worden toegeschreven zolang de actieve sessie niet is vastgesteld.
+Status: historische FAIL-observatie; vervangen door de root-save en persistentietest in JEL-01-02.
+Privacy: user-ID, tokens, cookies en wachtwoorden zijn niet opgenomen.

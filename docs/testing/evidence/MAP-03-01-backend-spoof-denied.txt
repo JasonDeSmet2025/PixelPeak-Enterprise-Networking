@@ -1,0 +1,6 @@
+Test-ID: MAP-03
+Datum: 2026-12-11
+Client: Windows-testclient via Tailscale, zonder Authentik-sessie
+Actie: directe TCP-test naar game01:8080 en header-spoofingrequest naar map.pixelpeak.test.
+Resultaat: directe kaartbackend TCP/8080=FALSE; spoofingrequest gaf HTTP 302.
+Status: PASS voor deze externe client.

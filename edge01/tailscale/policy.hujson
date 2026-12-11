@@ -1,10 +1,10 @@
-﻿// PixelPeak Studios - Tailscale access policy
+// PixelPeak Studios - Tailscale access policy
 // Sanitized export - 2026-12-11
-// Replace the example identity before deployment.
+// Playtester identity matches the active Tailscale account.
 {
     "groups": {
         "group:pixelpeak-minecraft-players": [
-            "PLAYTESTER@example.com",
+            "JasonDeSmet2025@github",
         ],
     },
 

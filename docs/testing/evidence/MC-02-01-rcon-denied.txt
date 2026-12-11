@@ -1,0 +1,6 @@
+Test-ID: MC-02
+Datum: 2026-12-11
+Client: Windows-testclient via Tailscale
+Actie: directe TCP-tests naar game01:25565 en game01:25575.
+Resultaat: TCP/25565=TRUE; TCP/25575 (RCON)=FALSE.
+Status: RCON-deel PASS; niet-toegelaten Tailscale-identiteit en whitelistdeel nog BLOCKED.

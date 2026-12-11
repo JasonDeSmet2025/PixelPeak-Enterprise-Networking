@@ -1,0 +1,7 @@
+Test-ID: PRX-03
+Datum: 2026-12-11
+Client: Windows-testclient via Tailscale
+Actie: directe TCP-tests naar edge-dashboard, media-db, media-auth, media-jellyfin, media-admin, media-invite en game-map.
+Resultaat: alle directe backend- en dashboardtests waren FALSE; alleen game01:25565 was als bedoelde Minecraft-uitzondering bereikbaar.
+Status: PASS voor deze externe testclient; campuszijde en root-firewallregels blijven aanvullend te controleren.
+Privacy: geen IP-adressen, credentials of tokens opgenomen.
