@@ -15,5 +15,7 @@ Deze structuur volgt het werkelijke installatiepad
 - tailscale/: geredigeerd toegangsbeleid.
 - firewall/: firewallinventaris.
 
-Certificaatsleutels en andere secrets worden
-uitsluitend lokaal bewaard.
+Het publieke trust-anchor-certificaat [pixelpeak-ca.crt](../pixelpeak-ca.crt)
+mag worden gedistribueerd om de lokale PixelPeak-TLS-keten te vertrouwen.
+Het bijbehorende private certificaatbestand en alle andere secrets worden
+uitsluitend lokaal bewaard en staan niet in Git.

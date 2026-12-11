@@ -10,7 +10,7 @@
 | Component | Authentik |
 | Categorie | Autorisatie |
 | Ernst | Potentieel hoog |
-| Status | Configuratie gecorrigeerd, validatie open |
+| Status | Configuratie gecorrigeerd, functioneel gevalideerd |
 
 ## Probleembeschrijving
 
@@ -70,9 +70,11 @@ in de Authentik-beheerinterface.
 
 Functionele validatie:
 
-- JEL-01: toegelaten mediagebruiker - Te testen.
-- JEL-02: gebruiker zonder mediarechten - Te testen.
-- IAM-05: pending-gebruiker - Te testen.
+- JEL-01: toegelaten mediagebruiker ziet de library en speelt testmedia af.
+- JEL-02: gebruiker zonder mediarechten wordt geweigerd.
+- IAM-05: pending-gebruiker wordt geweigerd bij Jellyfin, admin en map.
+- Het Minecraft/VPN-deel van IAM-05 blijft onbewezen en staat daarom BLOCKED
+  in de actuele testmatrix.
 
 ## Preventieve maatregelen
 
@@ -84,8 +86,8 @@ Functionele validatie:
 
 ## Conclusie
 
-De ontbrekende groepsbinding is gecorrigeerd.
-Het incident kan pas volledig worden afgesloten nadat
-de functionele toegangstesten succesvol zijn uitgevoerd.
+De ontbrekende groepsbinding is gecorrigeerd en de positieve en negatieve
+Jellyfin-tests zijn uitgevoerd. Het resterende IAM-05-deel is als BLOCKED
+gedocumenteerd; dit incident zelf is daarmee technisch afgesloten.
 
 Er is geen bevestigde datalek of ongeautoriseerde toegang.

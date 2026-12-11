@@ -69,8 +69,11 @@ De Tailscale-resolutie werd vervolgens succesvol gecontroleerd.
 Op 11 december werd vastgesteld dat de Jellyfin-applicatie
 geen groepsbinding had in Authentik.
 
-De groep pp-media-users werd toegevoegd.
-De configuratie is gecontroleerd; functionele testen staan open.
+De groep pp-media-users werd toegevoegd via de Jellyfin OIDC Group Mapping.
+De mapping deelt de library PixelPeak Movies, zonder adminrechten. De
+configuratie en playback zijn gecontroleerd; de negatieve Jellyfin-test is
+eveneens vastgelegd. Het resterende Minecraft/VPN-deel van IAM-05 blijft
+BLOCKED.
 
 ## 4. Controles per infrastructuurlaag
 
@@ -108,10 +111,12 @@ bijgehouden, met afzonderlijke commits per infrastructuurlaag.
 
 ## 7. Openstaande werkzaamheden
 
-- Volledige TLS-verificatie.
-- Functionele acceptatietesten.
-- Screenshots en bewijsdossier.
-- Definitieve repositorycontrole.
+- Hostvrije Proxmox-opslag vaststellen voor PVE-01.
+- De ontbrekende deeltesten voor SEC-01, SEC-02, VPN-03, VPN-04, IAM-05,
+  IAM-06 en MC-02 uitvoeren of als BLOCKED behouden.
+- Publieke evidence en documentatie vóór staging controleren op privacy en
+  actuele links.
+- Een volledige backup/restore en clean reinstall zijn niet gevalideerd.
 
 Er worden geen niet-uitgevoerde testen als geslaagd vermeld.
 
@@ -129,8 +134,9 @@ Er worden geen niet-uitgevoerde testen als geslaagd vermeld.
 | Onderhoud | 31 oude backup- en tijdelijke bestanden verwijderd | Alle Compose-configuraties geldig |
 | Git | Nieuwe configuraties lokaal gesynchroniseerd | Bestanden gecontroleerd |
 
-De bovenstaande controles zijn technische deelcontroles.
-Ze vervangen de volledige functionele acceptatietesten niet.
+De bovenstaande controles zijn technische deelcontroles. De volledige actuele
+status staat in docs/testing/acceptance-tests.md; de 28 officiële scenario's
+worden daar afzonderlijk als PASS of BLOCKED vermeld.
 
 Historische auditrapporten en migratieplannen zijn behouden
 om de oorspronkelijke problemen en oplossingen te documenteren.

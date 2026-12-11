@@ -6,10 +6,10 @@
 
 | VM | VMID | Status | vCPU | RAM | Virtuele schijf |
 |---|---:|---|---:|---:|---:|
-| edge01 | 101 | Running | 1 | 1536 MiB (1,5 GiB) | 10 GiB |
-| media01 | 102 | Running | 2 | 5632 MiB (5,5 GiB) | 28 GiB |
+| edge01 | 101 | Running | 1 | 1024 MiB (1 GiB) | 10 GiB |
+| media01 | 102 | Running | 2 | 3072 MiB (3 GiB) | 28 GiB |
 | game01 | 103 | Running | 2 | 3584 MiB (3,5 GiB) | 12 GiB |
-| **Totaal** | | | **5** | **10,5 GiB** | **50 GiB** |
+| **Totaal** | | | **5** | **7,5 GiB** | **50 GiB** |
 
 ## VM-configuratie
 
@@ -17,8 +17,8 @@ Alle drie de VM's gebruiken één socket en hebben `ostype: l26`.
 
 | VM | Sockets | Cores | Geheugen (MiB) | Boot order |
 |---|---:|---:|---:|---|
-| edge01 | 1 | 1 | 1536 | scsi0 |
-| media01 | 1 | 2 | 5632 | scsi0;ide2;net0 |
+| edge01 | 1 | 1 | 1024 | scsi0 |
+| media01 | 1 | 2 | 3072 | scsi0;ide2;net0 |
 | game01 | 1 | 2 | 3584 | scsi0;ide2;net0 |
 
 ## Opmerkingen

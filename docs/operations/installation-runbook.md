@@ -6,9 +6,10 @@ Maak drie Debian 13 VM's aan op vmbr0.
 
 | VM | VMID | vCPU | RAM | Disk |
 |---|---|---|---|---|
-| edge01 | 101 | 1 | 1536 MiB | 10 GiB |
-| media01 | 102 | 2 | 5632 MiB | 28 GiB |
+| edge01 | 101 | 1 | 1024 MiB | 10 GiB |
+| media01 | 102 | 2 | 3072 MiB | 28 GiB |
 | game01 | 103 | 2 | 3584 MiB | 12 GiB |
+| **Totaal** |  | **5** | **7680 MiB (7,5 GiB)** | **50 GiB** |
 
 Gebruik VirtIO-netwerkinterfaces en schakel de firewall-vlag in.
 
@@ -131,7 +132,7 @@ Zie docs/testing/acceptance-tests.md.
 ## 8. Bekende beperkingen
 
 - Niet alle HTTPS-routes en certificaatvertrouwensketens zijn gevalideerd.
-- Functionele acceptatietesten moeten nog worden afgerond.
+- Acht deeltesten blijven BLOCKED; zie de actuele testmatrix.
 - Een volledige backup- en herstelprocedure is nog niet gevalideerd.
 - Campusgebonden tests vereisen toegang tot het campusnetwerk.
 ## 9. Reproduceerbaarheid
