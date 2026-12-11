@@ -1,0 +1,67 @@
+﻿# Environment files and secrets
+.env
+.env.*
+!.env.example
+*.secret
+secrets/
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+id_ecdsa
+authorized_keys
+
+# Backups and temporary configurations
+*.bak
+*.backup
+*.before-*
+*.old
+*.orig
+*~
+
+# Logs and temporary files
+*.log
+logs/
+tmp/
+temp/
+
+# Database files and backups
+*.sqlite
+*.sqlite3
+*.db
+**/SQLiteBackups/
+**/postgres-data/
+**/authentik-data/
+
+# Runtime data and application volumes
+/media01/jellyfin/config/
+/media01/jellyfin/cache/
+/game01/minecraft/data/
+/data/
+
+# Minecraft player and world data
+world/
+world_nether/
+world_the_end/
+whitelist.json
+ops.json
+banned-players.json
+banned-ips.json
+
+# Media files
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.mp3
+*.wav
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

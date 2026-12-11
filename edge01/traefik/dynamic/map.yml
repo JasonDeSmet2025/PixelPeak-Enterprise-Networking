@@ -1,0 +1,28 @@
+http:
+  routers:
+    map-outpost:
+      rule: "Host(`map.pixelpeak.test`) && PathPrefix(`/outpost.goauthentik.io/`)"
+      entryPoints:
+        - web
+      priority: 100
+      service: authentik-outpost
+
+    map:
+      rule: "Host(`map.pixelpeak.test`)"
+      entryPoints:
+        - web
+      priority: 10
+      middlewares:
+        - authentik-forward-auth
+      service: minedmap
+
+  services:
+    authentik-outpost:
+      loadBalancer:
+        servers:
+          - url: "http://100.101.10.36:9000"
+
+    minedmap:
+      loadBalancer:
+        servers:
+          - url: "http://10.20.27.143:8080"

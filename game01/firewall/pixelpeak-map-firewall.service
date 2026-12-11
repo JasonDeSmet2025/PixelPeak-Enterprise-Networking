@@ -1,0 +1,13 @@
+[Unit]
+Description=PixelPeak MinedMap firewall rules
+Requires=docker.service
+After=docker.service
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/pixelpeak-map-firewall.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

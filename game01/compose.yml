@@ -1,0 +1,64 @@
+services:
+  minecraft:
+    image: itzg/minecraft-server@sha256:8d5080d8dcd0a2629c2e4f248678373a337a40537ad6ef2857c7dbcda6e3eadd
+    container_name: pixelpeak-minecraft
+    restart: unless-stopped
+
+    environment:
+      EULA: "TRUE"
+      TYPE: "VANILLA"
+      VERSION: "26.1"
+      MAX_PLAYERS: "5"
+      MEMORY: "2G"
+      ONLINE_MODE: "true"
+      ENABLE_WHITELIST: "true"
+      ENFORCE_WHITELIST: "true"
+      ENABLE_RCON: "false"
+      VIEW_DISTANCE: "6"
+      SIMULATION_DISTANCE: "4"
+
+    ports:
+      - "25565:25565/tcp"
+
+    volumes:
+      - ./minecraft/data:/data
+
+    mem_limit: 2500m
+    cpus: 1.5
+
+    stdin_open: true
+    tty: true
+
+  minedmap:
+    image: ghcr.io/neocturne/minedmap/minedmap@sha256:25fd6e0263ab0b2329ddbec4526a1d7380a7b16bb7d028a446d27ef5dde87067
+
+    command:
+      - "--jobs=1"
+      - "--watch"
+      - "--image-format=webp"
+      - "/input/world"
+      - "/output"
+
+    volumes:
+      - ./minecraft/data:/input:ro
+      - ./world-map/output:/output
+      - ./world-map/processed:/output/processed
+
+    network_mode: none
+    mem_limit: 256m
+    cpus: 0.5
+    restart: "unless-stopped"
+
+  map-viewer:
+    image: ghcr.io/neocturne/minedmap/viewer@sha256:32c6fc06950a2007fd2b44ce7cea776da5b9736a311d19940f53b63fc27ae1ec
+    container_name: pixelpeak-map-viewer
+    restart: unless-stopped
+
+    ports:
+      - "10.20.27.143:8080:80"
+
+    volumes:
+      - ./world-map/output:/usr/share/nginx/html/data:ro
+
+    mem_limit: 256m
+    cpus: 0.5

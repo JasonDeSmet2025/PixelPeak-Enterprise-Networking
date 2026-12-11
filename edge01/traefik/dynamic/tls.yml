@@ -1,0 +1,4 @@
+tls:
+  certificates:
+    - certFile: /etc/traefik/certs/auth.pixelpeak.test.crt
+      keyFile: /etc/traefik/certs/auth.pixelpeak.test.key

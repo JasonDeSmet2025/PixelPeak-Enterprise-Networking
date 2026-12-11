@@ -1,0 +1,30 @@
+http:
+  routers:
+    join:
+      rule: "Host(`join.pixelpeak.test`)"
+      entryPoints:
+        - web
+      priority: 20
+      middlewares:
+        - join-redirect-to-https
+      service: invite-page
+
+    join-secure:
+      rule: "Host(`join.pixelpeak.test`)"
+      entryPoints:
+        - websecure
+      priority: 20
+      service: invite-page
+      tls: {}
+
+  middlewares:
+    join-redirect-to-https:
+      redirectScheme:
+        scheme: https
+        permanent: true
+
+  services:
+    invite-page:
+      loadBalancer:
+        servers:
+          - url: "http://10.20.27.142:8082"

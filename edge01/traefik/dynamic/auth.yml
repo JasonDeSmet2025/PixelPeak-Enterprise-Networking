@@ -1,0 +1,30 @@
+http:
+  routers:
+    authentik:
+      rule: "Host(`auth.pixelpeak.test`)"
+      entryPoints:
+        - web
+      priority: 20
+      middlewares:
+        - redirect-to-https
+      service: authentik-server
+
+    authentik-secure:
+      rule: "Host(`auth.pixelpeak.test`)"
+      entryPoints:
+        - websecure
+      priority: 20
+      service: authentik-server
+      tls: {}
+
+  middlewares:
+    redirect-to-https:
+      redirectScheme:
+        scheme: https
+        permanent: true
+
+  services:
+    authentik-server:
+      loadBalancer:
+        servers:
+          - url: "http://100.101.10.36:9000"

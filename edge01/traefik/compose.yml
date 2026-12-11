@@ -1,0 +1,28 @@
+services:
+  traefik:
+    image: traefik@sha256:a9890c898f379c1905ee5b28342f6b408dc863f08db2dab20e46c267d1ff463a
+    container_name: pixelpeak-traefik
+    extra_hosts:
+      - "map.pixelpeak.test:10.20.27.141"
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "10.20.27.141:80:80"
+      - "100.90.146.57:80:80"
+      - "10.20.27.141:443:443"
+      - "100.90.146.57:443:443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./traefik.yml:/etc/traefik/traefik.yml:ro
+      - ./dynamic:/etc/traefik/dynamic:ro
+      - ./certs:/etc/traefik/certs:ro
+    networks:
+      - proxy
+    mem_limit: 256m
+    cpus: 0.5
+
+networks:
+  proxy:
+    name: pixelpeak-proxy
+    driver: bridge

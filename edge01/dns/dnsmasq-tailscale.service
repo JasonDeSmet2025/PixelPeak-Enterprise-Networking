@@ -1,0 +1,18 @@
+[Unit]
+Description=dnsmasq - PixelPeak Tailscale DNS
+Requires=tailscaled.service
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=forking
+PIDFile=/run/dnsmasq-tailscale.pid
+
+ExecStartPre=/usr/sbin/dnsmasq --test --conf-file=/etc/dnsmasq-tailscale.conf
+ExecStart=/usr/sbin/dnsmasq --conf-file=/etc/dnsmasq-tailscale.conf --user=dnsmasq --pid-file=/run/dnsmasq-tailscale.pid
+ExecReload=/bin/kill -HUP $MAINPID
+
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

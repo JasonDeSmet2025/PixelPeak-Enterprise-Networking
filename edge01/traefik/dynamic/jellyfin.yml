@@ -1,0 +1,14 @@
+http:
+  routers:
+    jellyfin:
+      rule: "Host(`jellyfin.pixelpeak.test`)"
+      entryPoints:
+        - web
+      priority: 20
+      service: jellyfin-server
+
+  services:
+    jellyfin-server:
+      loadBalancer:
+        servers:
+          - url: "http://10.20.27.142:8096"
